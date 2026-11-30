@@ -1,0 +1,16 @@
+(1) construction
+  n=2: 20 random semi-axes, worst deviation so far 2.22e-15
+  n=3: 20 random semi-axes, worst deviation so far 5.11e-15
+  n=4: 20 random semi-axes, worst deviation so far 5.11e-15
+  n=5: 20 random semi-axes, worst deviation so far 7.11e-15
+  n=6: 20 random semi-axes, worst deviation so far 7.11e-15
+  n=7: 20 random semi-axes, worst deviation so far 9.33e-15
+  n=8: 20 random semi-axes, worst deviation so far 1.24e-14
+(2) Theorem 1.2 on random configurations
+  violations 0; largest sum of semi-axes / R = 0.8793
+(3) direct maximisation of the inradius, vertices on E
+  axes (1.0, 2.0, 3.0): numerical max 0.5454545, r_* 0.5454545, ratio 1.0000000, n*vol/area 0.5454545, |incentre| 1.8e-08
+  axes (0.5, 2.0, 2.5): numerical max 0.3448276, r_* 0.3448276, ratio 1.0000000, n*vol/area 0.3448276, |incentre| 7.1e-09
+  axes (1.0, 2.0, 3.0, 5.0): numerical max 0.4918033, r_* 0.4918033, ratio 1.0000000, n*vol/area 0.4918033, |incentre| 5.7e-08
+  axes (1.0, 1.0, 2.0, 4.0): numerical max 0.3636364, r_* 0.3636364, ratio 1.0000000, n*vol/area 0.3636364, |incentre| 1.5e-08
+  axes (0.7, 1.3, 2.2, 3.1): numerical max 0.3361426, r_* 0.3361426, ratio 1.0000000, n*vol/area 0.3361426, |incentre| 3.8e-09

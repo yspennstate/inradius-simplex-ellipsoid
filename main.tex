@@ -1,0 +1,496 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The greatest inradius of a simplex in an ellipsoid},pdfauthor={Yitzchak Shmalo}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+
+\title{The greatest inradius of a simplex in an ellipsoid}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\date{}
+\subjclass[2020]{52A40, 52B11, 51M16}
+\keywords{simplex, ellipsoid, inradius, Euler inequality, Schur--Horn theorem, Poncelet porism}
+
+\begin{document}
+
+\begin{abstract}
+Klamkin asked for the maximum inradius of an $n$-dimensional simplex inscribed in an ellipsoid with given semi-axes
+$a_1,\dots,a_n$, and noted that the question was open already in the plane. We show that the maximum is the
+reciprocal of $1/a_1+\dots+1/a_n$ and that every maximal simplex has its incentre at the centre of the ellipsoid. The
+bound comes from an inequality of Euler type: if an ellipsoid lies in a simplex and the simplex lies in a ball of
+radius $R$, then the semi-axes of the ellipsoid add up to at most $R$, whatever the positions of the three bodies.
+For a centred incentre the result follows from a theorem of Gibson, Saldanha and Tomei, whose trace argument we
+adapt.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Euler's inequality $R\ge 2r$ for the circumradius $R$ and the inradius $r$ of a triangle has the $n$-dimensional form
+$R\ge nr$ for a simplex \cite{KT}. Ardila \cite{Ar} showed that the planar inequality survives when the circumcircle
+is replaced by any ellipse through the vertices and $R$ by the major semi-axis of that ellipse, and Klamkin \cite{Kl}
+gave a short proof of this that works in every dimension. At the end of his note Klamkin posed the following question, which he
+described as more difficult and open even for $n=2$: find the maximum inradius of $n$-dimensional simplices inscribed
+in an $n$-dimensional ellipsoid of given semi-axes.
+
+A simplex is \emph{inscribed} in an ellipsoid $E$ when its vertices lie on the boundary of $E$. Lemma~\ref{lem:push}
+below shows that the answer does not change if one allows all simplices contained in $E$. Our main result answers
+Klamkin's question in every dimension.
+
+\begin{theorem}\label{thm:main}
+Let $E\subset\R^n$ be an ellipsoid with semi-axes $a_1,\dots,a_n>0$ and centre $o$, and put
+\[
+r_*=\Bigl(\frac1{a_1}+\dots+\frac1{a_n}\Bigr)^{-1}.
+\]
+Every $n$-simplex contained in $E$ has inradius at most $r_*$. There are simplices contained in $E$ with inradius
+$r_*$, and every such simplex has all its vertices on the boundary of $E$ and its incentre at $o$.
+\end{theorem}
+
+For a ball of radius $R$ all semi-axes equal $R$ and $r_*=R/n$, which is Euler's inequality. For an ellipse with
+semi-axes $a$ and $b$ the value is $r_*=ab/(a+b)$.
+
+\subsection{What was known}
+When the incentre is required to be the centre $o$, Theorem~\ref{thm:main} is contained in a theorem of Gibson,
+Saldanha and Tomei \cite[Theorem~3]{GST}. In our terms it says that a simplex contained in $E$ and containing the
+ball of radius $r$ about $o$ exists if and only if $r\le r_*$, and that for $r=r_*$ every such simplex has its vertices
+on the boundary of $E$ and its facets touching the ball. In \cite{GST} the inner and the outer body are both centred
+at the origin, and the authors point out that their trace formula depends on this choice. What
+Theorem~\ref{thm:main} adds is that moving the incentre away from $o$ never helps.
+
+In the plane, triangles with vertices on an ellipse and sides touching a concentric circle exist exactly when the
+radius of the circle is $ab/(a+b)$; this is the concentric case of Poncelet's porism. Let the ellipse be
+$x^2/a^2+y^2/b^2=1$ with $a>b$, and put $\gamma^2=a^2-b^2$. For a point $(x_c,y_c)$ inside the ellipse, Helman,
+Garcia and Reznik \cite[Proposition~2]{GHR} give the radius of the circle centred at $(x_c,y_c)$ about which Poncelet
+triangles close as
+\[
+r=\frac{b\sqrt{a^4-\gamma^2x_c^2}-a\sqrt{b^4+\gamma^2y_c^2}}{\gamma^2}.
+\]
+The incircle of a triangle with vertices on the ellipse is such a circle. The right side decreases in $|x_c|$ and in
+$|y_c|$ and equals $ab/(a+b)$ at the origin, so for $n=2$ the bound of Theorem~\ref{thm:main} also follows from their
+formula. Together with Lemma~\ref{lem:push}, this settles the planar case of Klamkin's question.
+
+In three dimensions, Jevtic, Pusey, Jennings and Rudolph \cite{JPJR} showed that a two-qubit state is separable
+exactly when a tetrahedron inscribed in the unit sphere contains the state's steering ellipsoid, and expressed this
+through the Peres--Horodecki criterion as a polynomial condition in the semi-axes, the orientation and the centre of
+the ellipsoid. Milne \cite[Theorem~1]{Mi} states the resulting condition for a sphere of radius $R$ and an ellipsoid in
+any position, and writes it out when an axis of the ellipsoid points at the centre of the sphere
+\cite[Corollary~4]{Mi}. Let $s_1,s_2,s_3$ be the semi-axes, with $s_1$ the one along the line of centres, and let $d$
+be the distance between the centres. Then a tetrahedron circumscribed about the ellipsoid and inscribed in the
+sphere exists if and only if $d^2\le(R-s_1)^2-(s_2+s_3)^2$. In that position the condition gives $s_1+s_2+s_3\le R$. Their condition
+is exact, so the case $n=3$ of Theorem~\ref{thm:euler} below is contained in it, although the inequality is derived
+there only in the position just described. The case $n\ge4$ with the incentre anywhere is, as far as we know, new.
+
+\subsection{An inequality of Euler type}
+The upper bound in Theorem~\ref{thm:main} comes from the following inequality, in which none of the three bodies is
+assumed to share a centre with another.
+
+\begin{theorem}\label{thm:euler}
+Let $Q\subset\R^n$ be an ellipsoid with semi-axes $s_1,\dots,s_n$, let $S$ be an $n$-simplex and let $B$ be a closed
+ball of radius $R$, with $Q\subset S\subset B$. Then
+\[
+s_1+\dots+s_n\le R .
+\]
+Equality holds only if all vertices of $S$ lie on the boundary sphere of $B$, every facet of $S$ touches $Q$, and $Q$
+and $B$ have the same centre.
+\end{theorem}
+
+When $Q$ is a ball of radius $r$ the inequality reads $nr\le R$. This is Euler's inequality, applied after moving the
+vertices of $S$ out to the sphere. The sharper bound $d^2\le(R-nr)(R+(n-2)r)$, where $d$ is the distance between the
+incentre and the circumcentre, is the $n$-dimensional Grace--Danielsson inequality; it was conjectured by Egan and
+proved by Drozdov \cite{Dr}. When $Q$ and $B$ are concentric, Theorem~\ref{thm:euler} is the necessity part of
+\cite[Theorem~3]{GST} (see Remark~\ref{rem:gst}). The proof in Section~\ref{sec:euler} follows the trace argument of
+\cite[Proposition~3.1]{GST}. We write it with barycentric coordinates, so that the centres of $Q$ and $B$ enter
+separately and can be anywhere.
+
+\subsection{Organisation}
+Section~\ref{sec:prelim} collects the facts about simplices, ellipsoids and majorisation that the proofs use.
+Section~\ref{sec:euler} proves Theorem~\ref{thm:euler}. Section~\ref{sec:main} proves Theorem~\ref{thm:main}: the
+bound and the position of the incentre follow from Theorem~\ref{thm:euler} after a linear map, and maximal simplices
+are built from an orthogonal matrix given by the Schur--Horn theorem. Section~\ref{sec:remarks} compares the result
+with \cite{GST} and describes a numerical check. A table of symbols is at the end.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, $\R^n$ carries the standard inner product $\langle x,y\rangle$ and norm $\|x\|$, $B^n$ is the closed unit
+ball centred at $0$, and $I$ is the identity matrix. Vectors are columns, and $x^{\mathsf T}$ is the transpose. For a
+square matrix $X$, $\tr X$ is the sum of its diagonal entries; recall $\tr(xy^{\mathsf T})=\langle x,y\rangle$ for
+vectors $x,y$. An $n\times n$ real matrix $Z$ is orthogonal when $ZZ^{\mathsf T}=I$, which means that its rows (and
+also its columns) form an orthonormal basis.
+
+\subsection{Simplices and barycentric coordinates}
+An \emph{$n$-simplex} $S\subset\R^n$ is the convex hull of $n+1$ points $p_0,\dots,p_n$, its \emph{vertices}, that do
+not lie in a common hyperplane. Every $x\in\R^n$ can be written uniquely as $x=\sum_j\lambda_j p_j$ with
+$\sum_j\lambda_j=1$. The numbers $\lambda_j=\lambda_j(x)$ are the \emph{barycentric coordinates} of $x$; each is an
+affine function of $x$, so we write
+\[
+\lambda_j(x)=\langle g_j,x\rangle+b_j\qquad(j=0,\dots,n)
+\]
+with $g_j\in\R^n$ and $b_j\in\R$. We have $\lambda_j(p_k)=1$ if $j=k$ and $0$ otherwise, and
+$S=\{x:\lambda_j(x)\ge0\text{ for all }j\}$. The \emph{facet} of $S$ opposite $p_j$ is the convex hull of the other
+$n$ vertices; it lies in the hyperplane $\{\lambda_j=0\}$. Each $g_j$ is nonzero, since $\lambda_j$ is not constant,
+and it is a normal vector of that hyperplane pointing into $S$. The distance from a point $x\in S$ to the hyperplane
+$\{\lambda_j=0\}$ is therefore $\lambda_j(x)/\|g_j\|$.
+
+Two identities follow from the definition. Since $\sum_j\lambda_j(x)=1$ for all $x$, the linear parts add up to zero:
+\begin{equation}\label{eq:sumg}
+\sum_{j=0}^n g_j=0 .
+\end{equation}
+Differentiating the identity $x=\sum_j\lambda_j(x)p_j$ in $x$ gives $\sum_j p_j\,g_j^{\mathsf T}=I$. Subtracting
+$z\,(\sum_j g_j)^{\mathsf T}=0$ from this, we obtain for every $z\in\R^n$
+\begin{equation}\label{eq:id}
+\sum_{j=0}^n (p_j-z)\,g_j^{\mathsf T}=I .
+\end{equation}
+
+\begin{definition}
+The \emph{inradius} of a simplex $S$ is the largest $r$ such that some ball $c+rB^n$ is contained in $S$. A ball of
+that radius in $S$ is an \emph{inball}, and its centre is an \emph{incentre}.
+\end{definition}
+
+\begin{lemma}\label{lem:inball}
+Let $S$ be an $n$-simplex with barycentric coordinates $\lambda_j=\langle g_j,\cdot\rangle+b_j$. The inradius of $S$
+is $r(S)=\bigl(\sum_j\|g_j\|\bigr)^{-1}$, the inball is unique, and a ball contained in $S$ is the inball if and only
+if it touches every facet of $S$.
+\end{lemma}
+
+\begin{proof}
+The ball $c+rB^n$ lies in $S$ exactly when its centre is at distance at least $r$ from each facet hyperplane, that is,
+when $\lambda_j(c)\ge r\|g_j\|$ for all $j$. Adding these $n+1$ inequalities and using $\sum_j\lambda_j(c)=1$ gives
+$r\sum_j\|g_j\|\le1$, with equality if and only if $\lambda_j(c)=r\|g_j\|$ for every $j$, that is, if and only if the
+ball touches every facet. Now put $r=(\sum_j\|g_j\|)^{-1}$. The numbers $r\|g_j\|$ are positive and add up to $1$,
+so they are the barycentric coordinates of exactly one point $c$ of $S$, and the ball $c+rB^n$ lies in $S$. Hence the
+inradius equals this value, and since the equations $\lambda_j(c)=r\|g_j\|$ fix all barycentric coordinates of $c$,
+exactly one ball of this radius lies in $S$.
+\end{proof}
+
+\subsection{Ellipsoids}
+An \emph{ellipsoid} is a set $Q=c+MB^n$ with $c\in\R^n$ and $M$ a symmetric positive definite matrix. Its centre is
+$c$, and its \emph{semi-axes} are the eigenvalues $s_1,\dots,s_n$ of $M$, so that $\tr M=s_1+\dots+s_n$. (Any image
+of $B^n$ under an invertible affine map can be written in this form, by the polar decomposition.)
+
+\begin{lemma}\label{lem:contain}
+Let $S$ be an $n$-simplex with barycentric coordinates $\lambda_j=\langle g_j,\cdot\rangle+b_j$, and let
+$Q=c+MB^n$ be an ellipsoid. Then $Q\subset S$ if and only if
+\begin{equation}\label{eq:contain}
+\|Mg_j\|\le\lambda_j(c)\qquad(j=0,\dots,n),
+\end{equation}
+and in that case $Q$ touches the facet opposite $p_j$ if and only if equality holds in the $j$-th inequality.
+\end{lemma}
+
+\begin{proof}
+For $u\in B^n$ we have $\lambda_j(c+Mu)=\lambda_j(c)+\langle Mg_j,u\rangle$, because $M$ is symmetric. The minimum
+over the unit ball of $\langle Mg_j,u\rangle$ is $-\|Mg_j\|$, attained at $u=-Mg_j/\|Mg_j\|$. Hence the smallest value
+of $\lambda_j$ on $Q$ is $\lambda_j(c)-\|Mg_j\|$, and $Q\subset S=\{\lambda_j\ge0\ \forall j\}$ is \eqref{eq:contain}.
+If $Q\subset S$, then $Q$ meets the hyperplane $\{\lambda_j=0\}$ exactly when this minimum is $0$, and the meeting
+point lies in $S$, hence in the facet.
+\end{proof}
+
+\begin{lemma}\label{lem:push}
+Let $E$ be an ellipsoid and $S\subset E$ an $n$-simplex. There is an $n$-simplex $S'\supset S$ with all its vertices
+on the boundary of $E$. In particular the inradius of $S'$ is at least that of $S$.
+\end{lemma}
+
+\begin{proof}
+Let $c$ be an interior point of $S$. Move each vertex $p_j$ along the ray from $c$ through $p_j$ until it meets the
+boundary of $E$, at a point $p_j'$; since $E$ is convex and $p_j\in E$, $p_j$ lies on the segment from $c$ to $p_j'$.
+The point $c$ is a convex combination of the $p_j$ with positive weights, so it is also a convex combination of the
+$p'_j$, and each $p_j$, lying between $c$ and $p_j'$, belongs to the convex hull of the $p_j'$. So that hull contains
+$S$; it has nonempty interior, hence is an $n$-simplex $S'$. The inball of $S$ lies in $S'$.
+\end{proof}
+
+\subsection{Majorisation and the Schur--Horn theorem}
+Let $m\ge1$ be an integer. For $x\in\R^m$ let $x^\downarrow$ be its entries in decreasing order. A vector $\theta$
+is \emph{majorised} by $t$ when $\sum_{i\le k}\theta^\downarrow_i\le\sum_{i\le k}t^\downarrow_i$ for
+$k=1,\dots,m-1$ and the two vectors have the same sum. A constant vector $\theta=(\delta,\dots,\delta)$ is majorised
+by every $t$ with the same sum: the $k$ largest entries of $t$ have average at least the average $\delta$ of all
+entries, so their sum is at least $k\delta$.
+
+\begin{lemma}[Schur--Horn]\label{lem:sh}
+Let $t,\theta\in\R^m$ with $\theta$ majorised by $t$. There is a real orthogonal $m\times m$ matrix $Z$ such that the
+diagonal of $Z\diag(t)Z^{\mathsf T}$ is $\theta$.
+\end{lemma}
+
+This is Horn's theorem \cite{Horn}, stated there for real orthogonal (even rotation) matrices. Chan and Li \cite{CL}
+give a construction by a sequence of plane rotations, each of which makes one more diagonal entry equal to its
+target; this is the construction used in the script described in Section~\ref{sec:remarks}.
+
+\section{Proof of Theorem~\ref{thm:euler}}\label{sec:euler}
+
+Let $p_0,\dots,p_n$ be the vertices of $S$, with barycentric coordinates $\lambda_j=\langle g_j,\cdot\rangle+b_j$.
+Write $Q=c+MB^n$ with $M$ symmetric positive definite with eigenvalues $s_1,\dots,s_n$, and let $z$ be the centre of
+$B$, so that $\|p_j-z\|\le R$ for every vertex.
+
+\subsection{The trace identity and the inequality}
+The idea is to write the sum of the semi-axes, which is the trace of $M$, as a sum of $n+1$ terms, one for each
+vertex. The term of a vertex is at most $R$ times the barycentric coordinate of the centre of $Q$ with respect to that
+vertex, and these coordinates add up to $1$.
+
+Multiply \eqref{eq:id} on the right by $M$ and take traces. Since $\tr\bigl((p_j-z)g_j^{\mathsf T}M\bigr)=
+\langle Mg_j,p_j-z\rangle$, this gives
+\begin{equation}\label{eq:trace}
+s_1+\dots+s_n=\tr M=\sum_{j=0}^n\langle Mg_j,\,p_j-z\rangle .
+\end{equation}
+Bound each term of \eqref{eq:trace} by the Cauchy--Schwarz inequality, then use $\|p_j-z\|\le R$, then the
+containment condition \eqref{eq:contain}, and finally $\sum_j\lambda_j(c)=1$:
+\[
+\tr M\le\sum_{j=0}^n\|Mg_j\|\,\|p_j-z\|\le R\sum_{j=0}^n\|Mg_j\|\le R\sum_{j=0}^n\lambda_j(c)=R .
+\]
+This is the inequality of Theorem~\ref{thm:euler}.
+
+\subsection{The case of equality}
+Suppose $\tr M=R$. Each $g_j$ is nonzero and $M$ is invertible, so $\|Mg_j\|>0$, and every inequality in the chain
+must be an equality term by term. Equality in the second step gives $\|p_j-z\|=R$ for all $j$: the vertices lie on the
+sphere. Equality in Cauchy--Schwarz gives $Mg_j=\mu_j(p_j-z)$ with $\mu_j>0$. Equality in the third step gives
+$\lambda_j(c)=\|Mg_j\|$, so $Q$ touches every facet by Lemma~\ref{lem:contain}, and also $\lambda_j(c)=R\mu_j$.
+Finally, since $c=\sum_j\lambda_j(c)p_j$ and $\sum_j\lambda_j(c)=1$, and using \eqref{eq:sumg},
+\[
+c-z=\sum_{j=0}^n\lambda_j(c)(p_j-z)=R\sum_{j=0}^n\mu_j(p_j-z)=R\sum_{j=0}^nMg_j=R\,M\sum_{j=0}^n g_j=0 .
+\]
+So $Q$ and $B$ have the same centre. \qed
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:main}
+
+The proof has two parts. In Section~\ref{ssec:bound} a linear map turns $E$ into the unit ball, and
+Theorem~\ref{thm:euler} gives the bound $r\le r_*$ and the position of the incentre. In Section~\ref{ssec:exist} we
+construct simplices that attain the bound.
+
+\subsection{The bound and the incentre}\label{ssec:bound}
+Choose coordinates with $o=0$ and the axes of $E$ along the coordinate axes, so that $E=AB^n$ with
+$A=\diag(a_1,\dots,a_n)$. Let $S\subset E$ be an $n$-simplex with an inball $c+rB^n$. The linear map $A^{-1}$ sends
+$E$ to $B^n$, $S$ to a simplex $A^{-1}S\subset B^n$, and the inball to the ellipsoid
+$A^{-1}c+rA^{-1}B^n\subset A^{-1}S$, whose semi-axes are $r/a_1,\dots,r/a_n$. Theorem~\ref{thm:euler} with $R=1$
+gives $r\sum_i1/a_i\le1$, that is, $r\le r_*$.
+
+If $r=r_*$, the equality case of Theorem~\ref{thm:euler} gives $A^{-1}c=0$ and all vertices of $A^{-1}S$ on the unit
+sphere. Hence $c=o$ and the vertices of $S$ lie on the boundary of $E$. This proves everything in
+Theorem~\ref{thm:main} except the existence of a simplex with inradius $r_*$.
+
+\subsection{Existence of maximal simplices}\label{ssec:exist}
+A simplex with vertices on the boundary of $E$ whose inball is $r_*B^n$ exists by \cite[Theorem~3(ii)]{GST}, applied
+to $E$ scaled by $1/r_*$. We give a short self-contained construction. By the linear map $A^{-1}$ as above, it
+suffices to find a simplex with its vertices on the unit sphere whose facets all touch the ellipsoid $MB^n$, where
+\[
+M=\diag(s_1,\dots,s_n),\qquad s_i=r_*/a_i,\qquad\text{so that}\quad s_1+\dots+s_n=1 .
+\]
+Indeed, applying $A$ to such a simplex gives a simplex with vertices on the boundary of $E$ containing
+$A(MB^n)=r_*B^n$, and this ball touches every facet, so by Lemma~\ref{lem:inball} it is the inball.
+
+The aim of Steps 1--3 is to produce $n+1$ unit vectors $u_0,\dots,u_n$ with $\langle M^{-1}u_j,u_k\rangle=-1$ for
+all $j\ne k$. The points $-u_j$ are then the vertices, and the hyperplanes $\langle M^{-1}u_j,x\rangle=1$ are the
+facets; Step 4 checks that each facet touches $MB^n$. Step 1 finds the right orthogonal matrix by the Schur--Horn
+theorem, and Step 2 rescales its rows.
+
+\emph{Step 1: an orthogonal matrix.} Put $t=(1+s_1,\dots,1+s_n,0)\in\R^{n+1}$. Its entries add up to $n+1$, so the
+constant vector $(1,\dots,1)$ is majorised by $t$. By Lemma~\ref{lem:sh} there is an orthogonal $(n+1)\times(n+1)$
+matrix $Z$, with rows indexed by $j=0,\dots,n$ and columns by $i=1,\dots,n+1$, such that
+\begin{equation}\label{eq:diag}
+\bigl(Z\diag(t)Z^{\mathsf T}\bigr)_{jj}=\sum_{i=1}^n(1+s_i)Z_{ji}^2=1\qquad(j=0,\dots,n).
+\end{equation}
+Write $q_j=Z_{j,n+1}$ for the entries of the last column. Since row $j$ of $Z$ is a unit vector,
+$\sum_{i=1}^nZ_{ji}^2=1-q_j^2$, and subtracting this from \eqref{eq:diag} gives
+\begin{equation}\label{eq:row}
+\sum_{i=1}^n s_iZ_{ji}^2=q_j^2 .
+\end{equation}
+Two consequences: $q_j\ne0$, because otherwise \eqref{eq:row} and $s_i>0$ would force $Z_{ji}=0$ for all $i\le n$
+and the row would vanish; and $q_j^2<1$, because otherwise $Z_{ji}=0$ for all $i\le n$ and the left side of
+\eqref{eq:diag} would be $0$. Replacing row $j$ of $Z$ by its negative changes neither orthogonality nor
+\eqref{eq:diag}, so we may assume $0<q_j<1$ for all $j$.
+
+\emph{Step 2: vectors with constant mutual products.} Put $e_j=q_j^{-2}>1$ and
+\[
+w_j=\sqrt{e_j}\,(Z_{j1},\dots,Z_{jn})\in\R^n\qquad(j=0,\dots,n).
+\]
+Distinct rows of $Z$ are orthogonal, so
+$\sum_{i=1}^nZ_{ji}Z_{ki}=-q_jq_k$ for $j\ne k$. Hence
+\[
+\langle w_j,w_k\rangle=\sqrt{e_je_k}\,(-q_jq_k)=-1\qquad(j\ne k).
+\]
+Moreover $\|w_j\|^2=e_j(1-q_j^2)=e_j-1$, and by \eqref{eq:row} $w_j^{\mathsf T}Mw_j=e_jq_j^2=1$.
+
+\emph{Step 3: the simplex.} Let $u_j=M^{1/2}w_j$. Then $\|u_j\|^2=w_j^{\mathsf T}Mw_j=1$, and for $j\ne k$
+\[
+\langle M^{-1}u_j,u_k\rangle=w_j^{\mathsf T}M^{1/2}M^{-1}M^{1/2}w_k=\langle w_j,w_k\rangle=-1 .
+\]
+Let $S$ be the convex hull of the unit vectors $-u_0,\dots,-u_n$, and for each $j$ let
+$H_j=\{x:\langle M^{-1}u_j,x\rangle=1\}$. The hyperplane $H_j$ contains $-u_k$ for every $k\ne j$, while
+\[
+\langle M^{-1}u_j,-u_j\rangle=-\|w_j\|^2=1-e_j<1 .
+\]
+These facts show that the points $-u_0,\dots,-u_n$ are affinely independent. Indeed, suppose
+$\sum_k\alpha_ku_k=0$ with $\sum_k\alpha_k=0$. Taking the inner product with $M^{-1}u_j$ gives
+$-\sum_{k\ne j}\alpha_k+\alpha_j(e_j-1)=0$, and since $\sum_{k\ne j}\alpha_k=-\alpha_j$ this says $\alpha_je_j=0$, so
+$\alpha_j=0$ for every $j$. Hence $S$ is an $n$-simplex with its vertices on the unit sphere. The hyperplane of its facet opposite $-u_j$ is $H_j$, and $S$
+lies on the side $\langle M^{-1}u_j,x\rangle\le1$.
+
+\emph{Step 4: every facet touches $MB^n$.} For $x=Mv$ with $v\in B^n$ we have
+$\langle M^{-1}u_j,Mv\rangle=\langle u_j,v\rangle\le\|u_j\|=1$, with equality at $v=u_j$. So $MB^n$ lies on the same
+side of $H_j$ as $S$ and meets $H_j$ at the point $Mu_j$. Hence $MB^n\subset S$, and $MB^n$ touches every facet of
+$S$. By the reduction at the start of this subsection, $AS$ is a simplex with its vertices on the boundary of $E$ and
+inradius $r_*$. \qed
+
+\section{Remarks}\label{sec:remarks}
+
+This section compares Theorem~\ref{thm:euler} with the concentric result of \cite{GST}, describes the set of maximal
+simplices, reports a numerical check of the construction, and states a question left open.
+
+\begin{remark}\label{rem:gst}
+In \cite{GST} the inner body is the unit sphere $E_{\mathrm{in}}$ and the outer one an ellipsoid $E_{\mathrm{out}}$ with
+the same centre, and the condition is $\tr A\le1$, where $A$ is the positive definite matrix with
+$AE_{\mathrm{out}}=E_{\mathrm{in}}$. Applying $A$ turns that configuration into the one of Theorem~\ref{thm:euler},
+with $Q=AB^n$ and $B=B^n$ concentric, so the necessity part of \cite[Theorem~3]{GST} is the concentric case of
+Theorem~\ref{thm:euler}. Theorem~\ref{thm:euler} allows the centres of $Q$ and $B$ to be anywhere, and its equality
+case shows that they must coincide when the bound is attained.
+\end{remark}
+
+\begin{remark}\label{rem:many}
+The maximal simplices are far from unique. Any orthogonal $Z$ satisfying \eqref{eq:diag} gives one, and the whole
+set can be described with the help of \cite{GST}. By Theorem~\ref{thm:main}, a simplex contained in $E$ with inradius
+$r_*$ has its vertices on the boundary of $E$ and its inball equal to $r_*B^n$. After scaling by $1/r_*$ it contains
+the unit ball and is contained in the ellipsoid $r_*^{-1}E$, and the matrix taking $r_*^{-1}E$ to the unit sphere,
+$r_*\diag(1/a_1,\dots,1/a_n)$, has trace $1$. For this case \cite[Theorem~3(ii)]{GST} states that the simplices with
+labelled vertices $v_1,\dots,v_{n+1}$ fitting between the two bodies correspond one to one to the orthogonal group
+$O(n)$; the orthogonal matrix belonging to a simplex is the one whose columns are obtained from $v_1,\dots,v_n$ by
+Gram--Schmidt orthonormalisation. In the plane this agrees with the concentric case of Poncelet's porism recalled in
+Section~\ref{sec:intro}: every point of the ellipse is a vertex of a triangle with inradius $ab/(a+b)$ inscribed in it.
+\end{remark}
+
+\begin{remark}\label{rem:numerics}
+The script \texttt{inradius\_check.py} (see Code availability) carries out the construction of
+Section~\ref{sec:main} for random semi-axes in dimensions $2$ to $8$, with $Z$ obtained by plane rotations as in
+\cite{CL}. In every case the vertices lie on the ellipsoid to within $2\cdot10^{-14}$, the inradius equals $r_*$, and
+the incentre is the centre, to the same accuracy. It also tests Theorem~\ref{thm:euler} on random configurations in
+dimensions $2$ to $6$, and maximises the inradius directly over simplices with vertices on five ellipsoids in
+dimensions $3$ and $4$, computing the inradius both from Lemma~\ref{lem:inball} and as $n$ times the volume divided by
+the total area of the facets. The maxima agree with $r_*$ to seven digits, and the maximisers have their incentres at
+the centre. These computations are a check and are not used in the proofs.
+\end{remark}
+
+\begin{remark}\label{rem:open}
+Theorem~\ref{thm:euler} is a necessary condition for a simplex to fit between an ellipsoid $Q$ and a ball $B$.
+For $n=3$ the condition of Jevtic, Pusey, Jennings and Rudolph, in the form given by Milne \cite[Theorem~1]{Mi}, is
+necessary and sufficient for every position of $Q$ and $B$. It would be interesting to find a necessary and
+sufficient condition for $n\ge4$ when the centres of $Q$ and $B$ differ. When $Q$ is a ball, the sharper
+necessary condition is the $n$-dimensional Grace--Danielsson inequality \cite{Dr}.
+\end{remark}
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI
+agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside
+the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs,
+failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's
+work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain
+repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+Codex agents (OpenAI, GPT-6.2) identified Klamkin's question as answerable, gave a first proof of
+Theorem~\ref{thm:main}, and located the work of Gibson, Saldanha and Tomei and of Helman, Garcia and Reznik. Claude
+Opus~5.5 (Anthropic) wrote the proofs in the form given here, located the work of Milne and of Jevtic, Pusey, Jennings
+and Rudolph, checked the attributions against the sources, and wrote the supplementary script and the text. The
+author directed the work and is responsible for the content of the paper and for decisions concerning its
+dissemination.
+
+\section*{Code availability}
+The script \texttt{code/inradius\_check.py}, with its output \texttt{code/inradius\_check.out}, carries out the
+computations described in Remark~\ref{rem:numerics}. It needs NumPy and SciPy. Both files are in the repository
+accompanying this paper:
+\begin{center}
+\url{https://github.com/yspennstate/inradius-simplex-ellipsoid/tree/v1.0}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{Ar} F.~Ardila, A generalization of Euler's $R\ge2r$, \emph{Crux Mathematicorum} \textbf{21} (1995), 1--2.
+\bibitem{CL} N.~N. Chan and K.-H. Li, Diagonal elements and eigenvalues of a real symmetric matrix,
+\emph{J. Math. Anal. Appl.} \textbf{91} (1983), 562--566.
+\bibitem{Dr} S.~Drozdov, Egan conjecture holds, preprint, arXiv:2310.10816 (2023).
+\bibitem{GHR} M.~Helman, R.~A. Garcia and D.~Reznik, Harmonious loci of Poncelet triangles about the incircle and
+their degeneracies, preprint, arXiv:2409.19464 (2024).
+\bibitem{GST} P.~Gibson, N.~Saldanha and C.~Tomei, Higher dimensional versions of theorems of Euler and Fuss,
+preprint, arXiv:2210.17350 (2022).
+\bibitem{Horn} A.~Horn, Doubly stochastic matrices and the diagonal of a rotation matrix,
+\emph{Amer. J. Math.} \textbf{76} (1954), 620--630.
+\bibitem{JPJR} S.~Jevtic, M.~Pusey, D.~Jennings and T.~Rudolph, Quantum steering ellipsoids, \emph{Phys. Rev. Lett.}
+\textbf{113} (2014), 020402; arXiv:1303.4724.
+\bibitem{Kl} M.~S. Klamkin, Remarks on a generalization of Euler's inequality, \emph{Crux Mathematicorum}
+\textbf{21} (1995), 293.
+\bibitem{KT} M.~S. Klamkin and G.~A. Tsintsifas, The circumradius-inradius inequality for a simplex,
+\emph{Math. Mag.} \textbf{52} (1979), 20--22.
+\bibitem{Mi} A.~Milne, The Euler and Grace--Danielsson inequalities for nested triangles and tetrahedra: a derivation
+and generalisation using quantum information theory, \emph{J. Geom.} \textbf{106} (2015), 455--463; arXiv:1404.0525.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+Each symbol is listed with its meaning and, where it helps, the place where it is introduced.
+
+\medskip
+\begin{center}
+\small
+\begin{tabular}{p{0.24\textwidth}p{0.68\textwidth}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$n$ & dimension of the space $\R^n$ \\
+$\langle x,y\rangle$, $\|x\|$ & standard inner product and norm (Section~\ref{sec:prelim}) \\
+$B^n$ & closed unit ball centred at $0$ \\
+$\tr X$, $X^{\mathsf T}$, $I$ & trace, transpose, identity matrix \\
+$\diag(t)$ & diagonal matrix with the entries of $t$ on the diagonal \\
+$E$, $o$ & ellipsoid in Theorem~\ref{thm:main} and its centre \\
+$a_1,\dots,a_n$ & semi-axes of $E$ \\
+$a$, $b$ & semi-axes of an ellipse, $a>b$ in the planar discussion (Section~\ref{sec:intro}) \\
+$\gamma$ & $\sqrt{a^2-b^2}$ (Section~\ref{sec:intro}) \\
+$(x_c,y_c)$ & centre of a circle inside the ellipse in the formula of \cite{GHR} \\
+$d$ & distance between the centres of the ellipsoid and the sphere (Milne's condition), or of the inball and the
+circumball \\
+$r_*$ & $(1/a_1+\dots+1/a_n)^{-1}$, the maximal inradius (Theorem~\ref{thm:main}) \\
+$A$ & $\diag(a_1,\dots,a_n)$, so that $E=AB^n$ (Section~\ref{sec:main}) \\
+$S$, $p_0,\dots,p_n$ & $n$-simplex and its vertices \\
+$\lambda_j$ & $j$-th barycentric coordinate, $\lambda_j(x)=\langle g_j,x\rangle+b_j$ (Section~\ref{sec:prelim}) \\
+$g_j$, $b_j$ & linear part and constant term of $\lambda_j$; $g_j$ is an inner normal of the facet opposite $p_j$ \\
+$r(S)$ & inradius of $S$, equal to $(\sum_j\|g_j\|)^{-1}$ (Lemma~\ref{lem:inball}) \\
+$Q=c+MB^n$ & ellipsoid with centre $c$ and symmetric positive definite matrix $M$ \\
+$s_1,\dots,s_n$ & semi-axes of $Q$, the eigenvalues of $M$; in Section~\ref{sec:main}, $s_i=r_*/a_i$ \\
+$B$, $z$, $R$ & ball in Theorem~\ref{thm:euler}, its centre and its radius \\
+$\mu_j$ & positive factor with $Mg_j=\mu_j(p_j-z)$ in the equality case (Section~\ref{sec:euler}) \\
+$m$, $x^\downarrow$ & length of the vectors in the majorisation discussion, and the entries of $x\in\R^m$ in
+decreasing order (Section~\ref{sec:prelim}) \\
+$\theta$, $\delta$ & a vector majorised by $t$, and the common value of the entries of a constant vector \\
+$t$ & $(1+s_1,\dots,1+s_n,0)\in\R^{n+1}$ (Section~\ref{sec:main}, Step 1) \\
+$Z$, $q_j$ & orthogonal matrix from Lemma~\ref{lem:sh} and the entries of its last column \\
+$e_j$ & $q_j^{-2}$ \\
+$w_j$, $u_j$ & $\sqrt{e_j}(Z_{j1},\dots,Z_{jn})$ and $M^{1/2}w_j$ (Steps 2 and 3) \\
+$H_j$ & hyperplane $\{x:\langle M^{-1}u_j,x\rangle=1\}$ of the facet opposite $-u_j$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
