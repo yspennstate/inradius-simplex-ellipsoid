@@ -1,5 +1,7 @@
 # The greatest inradius of a simplex in an ellipsoid
 
+Zenodo: [doi:10.5281/zenodo.24708178](https://doi.org/10.5281/zenodo.24708178) (all versions).
+
 Yitzchak Shmalo
 
 Klamkin asked for the maximum inradius of an n-dimensional simplex inscribed in an ellipsoid with given semi-axes
