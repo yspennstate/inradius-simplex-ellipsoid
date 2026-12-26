@@ -13,7 +13,7 @@ the result follows from a theorem of Gibson, Saldanha and Tomei, whose trace arg
 
 ## Contents
 
-- `main.tex`, `main.pdf`: the paper. The source is self-contained (amsart, bibliography inline).
+- `main.tex`, [`main.pdf`](main.pdf): the paper. The source is self-contained (amsart, bibliography inline).
 - `code/inradius_check.py`: carries out the construction of Section 4 for random semi-axes in dimensions 2 to 8,
   tests Theorem 1.2 on random configurations in dimensions 2 to 6, and maximises the inradius directly over simplices
   with vertices on five ellipsoids in dimensions 3 and 4. Needs NumPy and SciPy. Output in `code/inradius_check.out`,
